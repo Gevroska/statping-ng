@@ -75,8 +75,6 @@ const french = {
     db_username: "Nom utilisateur de base",
     db_password: "Mot de passe",
     db_database: "Nom de la base",
-    send_reports: "Envoyer des rapports d'erreurs",
-    send_reports_desc: "Envoyer des erreurs à Statping pour le débogage",
     project_name: "Nom de la page d'état",
     description: "Description",
     domain: "Domaine",

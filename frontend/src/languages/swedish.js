@@ -75,8 +75,6 @@ const swedish = {
     db_username: "DB-användarnamn",
     db_password: "DB-lösenord",
     db_database: "Databasnamn",
-    send_reports: "Skicka felrapporter",
-    send_reports_desc: "Skicka fel till Statping för felsökning",
     project_name: "Namn på statussida",
     description: "Beskrivning",
     domain: "Domän",

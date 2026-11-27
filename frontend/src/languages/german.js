@@ -75,8 +75,6 @@ const german = {
     db_username: "Datenbank-Benutzername",
     db_password: "Datenbank-Kennwort",
     db_database: "Name der Datenbank",
-    send_reports: "Fehlerberichte senden",
-    send_reports_desc: "Fehler zum Debuggen an Statping senden",
     project_name: "Name der Statusseite",
     description: "Beschreibung",
     domain: "Domäne",

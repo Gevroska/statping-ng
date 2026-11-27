@@ -59,19 +59,6 @@
                             <input @keyup="canSubmit" v-model="setup.db_database" id="db_database" type="text" class="form-control" placeholder="Database name">
                         </div>
 
-                        <div class="form-group mt-3">
-                            <div class="row">
-                                <div class="col-9">
-                                    <span class="text-left text-capitalize">{{ $t('send_reports') }}</span>
-                                </div>
-                                <div class="col-3 text-right">
-                                    <span @click="setup.send_reports = !!setup.send_reports" class="switch">
-                                      <input v-model="setup.send_reports" type="checkbox" name="send_reports" class="switch" id="send_reports" :checked="setup.send_reports">
-                                      <label for="send_reports"></label>
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
 
                     </div>
 
@@ -169,7 +156,6 @@
         confirm_password: "",
         sample_data: true,
         newsletter: true,
-        send_reports: true,
         email: "",
       }
     }

@@ -297,14 +297,6 @@ sign-all:
 valid-sign:
 	gpg --verify statping.asc
 
-sentry-release:
-	sentry-cli releases --org statping --project backend new v${VERSION}
-	sentry-cli releases --org statping --project backend set-commits v${VERSION} --auto
-	sentry-cli releases --org statping --project backend finalize v${VERSION}
-	sentry-cli releases --org statping --project frontend new v${VERSION}
-	sentry-cli releases --org statping --project frontend set-commits v${VERSION} --auto
-	sentry-cli releases --org statping --project frontend finalize v${VERSION}
-
 download-bins: clean
 	mkdir build || true
 	wget "https://github.com/Gevroska/statping-ng/releases/download/v${VERSION}/statping-linux-386.tar.gz"
@@ -377,11 +369,6 @@ check:
 	@echo "yarn:   $(shell yarn --version) - $(shell which yarn)" && yarn --version >/dev/null 2>&1 || (echo "ERROR: yarn is required."; exit 1)
 	@echo "All required programs are installed!"
 
-#sentry-release:
-#	sentry-cli releases new -p $SENTRY_PROJECT $VERSION
-#	sentry-cli releases set-commits --auto $VERSION
-#	sentry-cli releases files $VERSION upload-sourcemaps dist
-
 gen_help:
 	for file in ./statping.wiki/*.md
 	  do
@@ -390,5 +377,5 @@ gen_help:
 		marked -o html/$file.html $file --gfm
 	done
 
-.PHONY: all check build certs multiarch install-darwin go-build build-all buildx-dev buildx-latest build-alpine test-all test test-api docker frontend up down print_details lite sentry-release snapcraft build-linux build-mac build-win build-all postman
+.PHONY: all check build certs multiarch install-darwin go-build build-all buildx-dev buildx-latest build-alpine test-all test test-api docker frontend up down print_details lite snapcraft build-linux build-mac build-win build-all postman
 .SILENT: travis_s3_creds

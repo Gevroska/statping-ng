@@ -27,9 +27,6 @@ spec:
       containers:
         - image: ghcr.io/gevroska/statping-ng:dev
           name: statping
-          env:
-            - name: ALLOW_REPORTS
-              value: "true"
           ports:
             - containerPort: 8080
               name: statping

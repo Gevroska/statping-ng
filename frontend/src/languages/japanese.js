@@ -75,8 +75,6 @@ const japanese = {
     db_username: "データベースのユーザー名",
     db_password: "データベースパスワード",
     db_database: "データベース名",
-    send_reports: "エラーレポートを送信",
-    send_reports_desc: "デバッグのためにエラーを Statping に送信する",
     project_name: "ステータスページ名",
     description: "説明",
     domain: "ドメイン",

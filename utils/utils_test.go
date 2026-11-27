@@ -5,6 +5,8 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"path/filepath"
+	"sync"
 	"testing"
 	"time"
 
@@ -32,7 +34,21 @@ func TestInitLogs(t *testing.T) {
 	require.False(t, Params.GetBool("DISABLE_LOGS"))
 
 	Log.Infoln("this is a test")
-	assert.FileExists(t, Directory+"/logs/statping.log")
+	entry := Log.WithField("operation", "record monitor result")
+	var pending sync.WaitGroup
+	for i := 0; i < 16; i++ {
+		pending.Add(1)
+		go func() {
+			defer pending.Done()
+			entry.Error("database is locked")
+		}()
+	}
+	pending.Wait()
+
+	logs, err := os.ReadFile(filepath.Join(Directory, "logs", "statping.log"))
+	require.NoError(t, err)
+	assert.Contains(t, string(logs), "database is locked")
+	assert.Contains(t, string(logs), "record monitor result")
 }
 
 func TestDir(t *testing.T) {
@@ -210,7 +226,6 @@ func TestConfigLoad(t *testing.T) {
 	assert.Equal(t, "sqlite", s("DB_CONN"))
 	assert.Equal(t, Directory, s("STATPING_DIR"))
 	assert.True(t, b("SAMPLE_DATA"))
-	assert.True(t, b("ALLOW_REPORTS"))
 }
 
 func TestPerlin(t *testing.T) {

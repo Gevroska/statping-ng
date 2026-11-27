@@ -31,7 +31,6 @@ func processSetupHandler(w http.ResponseWriter, r *http.Request) {
 	description := r.PostForm.Get("description")
 	domain := r.PostForm.Get("domain")
 	sendNews, _ := strconv.ParseBool(r.PostForm.Get("newsletter"))
-	sendReports, _ := strconv.ParseBool(r.PostForm.Get("send_reports"))
 
 	log.WithFields(utils.ToFields(core.App, confgs)).Debugln("new configs posted")
 
@@ -79,17 +78,16 @@ func processSetupHandler(w http.ResponseWriter, r *http.Request) {
 	notifiers.InitNotifiers()
 
 	c := &core.Core{
-		Name:         project,
-		Description:  description,
-		ApiSecret:    utils.Params.GetString("API_SECRET"),
-		Domain:       domain,
-		Version:      core.App.Version,
-		Started:      utils.Now(),
-		CreatedAt:    utils.Now(),
-		UseCdn:       null.NewNullBool(false),
-		Footer:       null.NewNullString(""),
-		Language:     confgs.Language,
-		AllowReports: null.NewNullBool(sendReports),
+		Name:        project,
+		Description: description,
+		ApiSecret:   utils.Params.GetString("API_SECRET"),
+		Domain:      domain,
+		Version:     core.App.Version,
+		Started:     utils.Now(),
+		CreatedAt:   utils.Now(),
+		UseCdn:      null.NewNullBool(false),
+		Footer:      null.NewNullString(""),
+		Language:    confgs.Language,
 	}
 
 	log.Infoln("Creating new Core")

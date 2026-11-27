@@ -75,8 +75,6 @@ const chinese = {
     db_username: "数据库用户名",
     db_password: "数据库口令",
     db_database: "数据库名称",
-    send_reports: "发送错误报告",
-    send_reports_desc: "将错误发送到 “状态” 以进行调试",
     project_name: "状态页面名称",
     description: "说明",
     domain: "域",

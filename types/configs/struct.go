@@ -14,7 +14,6 @@ type DbConfig struct {
 	DbPort            int    `yaml:"port,omitempty" json:"-"`
 	ApiSecret         string `yaml:"api_secret,omitempty" json:"-"`
 	Language          string `yaml:"language,omitempty" json:"language"`
-	AllowReports      bool   `yaml:"allow_reports,omitempty" json:"allow_reports"`
 	Project           string `yaml:"-" json:"-"`
 	Description       string `yaml:"-" json:"-"`
 	Domain            string `yaml:"-" json:"-"`

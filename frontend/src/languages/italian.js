@@ -75,8 +75,6 @@ const italian = {
     db_username: "Nome utente del database",
     db_password: "Password del database",
     db_database: "Nome database",
-    send_reports: "Invia segnalazioni errori",
-    send_reports_desc: "Invia errori a Statping per il debug",
     project_name: "Nome pagina di stato",
     description: "Descrizione",
     domain: "Dominio",

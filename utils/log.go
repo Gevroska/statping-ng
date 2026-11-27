@@ -2,10 +2,9 @@ package utils
 
 import (
 	"fmt"
-	"github.com/fatih/structs"
-	"github.com/getsentry/sentry-go"
-	Logger "github.com/sirupsen/logrus"
 	"github.com/Gevroska/statping-ng/types/null"
+	"github.com/fatih/structs"
+	Logger "github.com/sirupsen/logrus"
 	"gopkg.in/natefinch/lumberjack.v2"
 	"io"
 	"os"
@@ -16,58 +15,14 @@ import (
 )
 
 var (
-	Log          = Logger.StandardLogger()
-	ljLogger     *lumberjack.Logger
-	LastLines    []*logRow
-	LockLines    sync.Mutex
-	VerboseMode  int
-	allowReports bool
+	Log         = Logger.StandardLogger()
+	ljLogger    *lumberjack.Logger
+	LastLines   []*logRow
+	LockLines   sync.Mutex
+	VerboseMode int
 )
 
-const (
-	logFilePath   = "/logs/statping.log"
-	errorReporter = "https://518d5b04a52b4130bbbbd5b9e70cb7ba@sentry.statping.com/2"
-)
-
-func SentryInit(allow bool) {
-	allowReports = allow
-	goEnv := Params.GetString("GO_ENV")
-	allowReports := Params.GetBool("ALLOW_REPORTS")
-	if allow || goEnv == "test" || allowReports {
-		if err := sentry.Init(sentry.ClientOptions{
-			Dsn:              errorReporter,
-			Environment:      goEnv,
-			Release:          Params.GetString("VERSION"),
-			AttachStacktrace: true,
-		}); err != nil {
-			Log.Errorln(err)
-		}
-		Log.Infoln("Error Reporting initiated, thank you!")
-		sentry.CaptureMessage("sentry connected")
-	}
-}
-
-func SentryErr(err error) {
-	if !allowReports {
-		return
-	}
-	sentry.CaptureException(err)
-}
-
-func sentryTags() map[string]string {
-	val := make(map[string]string)
-	val["database"] = Params.GetString("DB_CONN")
-	return val
-}
-
-func SentryLogEntry(entry *Logger.Entry) {
-	e := sentry.NewEvent()
-	e.Message = entry.Message
-	e.Tags = sentryTags()
-	e.Release = Params.GetString("VERSION")
-	e.Contexts = entry.Data
-	sentry.CaptureEvent(e)
-}
+const logFilePath = "/logs/statping.log"
 
 type hook struct {
 	Entries []Logger.Entry
@@ -76,9 +31,6 @@ type hook struct {
 
 func (t *hook) Fire(e *Logger.Entry) error {
 	pushLastLine(e.Message)
-	if e.Level == Logger.ErrorLevel && allowReports {
-		SentryLogEntry(e)
-	}
 	return nil
 }
 
@@ -203,7 +155,6 @@ func CloseLogs() {
 		Log.Writer().Close()
 		ljLogger.Close()
 	}
-	sentry.Flush(5 * time.Second)
 }
 
 func pushLastLine(line interface{}) {

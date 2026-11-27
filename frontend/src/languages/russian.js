@@ -75,8 +75,6 @@ const russian = {
     db_username: "Имя пользователя базы данных",
     db_password: "Пароль базы данных",
     db_database: "Имя базы данных",
-    send_reports: "Отправка отчетов об ошибках",
-    send_reports_desc: "Отправлять ошибки в Statping для отладки",
     project_name: "Имя страницы состояния",
     description: "Описание",
     domain: "Домен",

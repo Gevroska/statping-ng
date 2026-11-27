@@ -75,8 +75,6 @@ const korean = {
     db_username: "데이터베이스 사용자 이름",
     db_password: "데이터베이스 암호",
     db_database: "데이터베이스 이름",
-    send_reports: "오류 보고서 보내기",
-    send_reports_desc: "디버깅을 위해 스태핑에 오류 보내기",
     project_name: "상태 페이지 이름",
     description: "설명",
     domain: "도메인",

@@ -1,10 +1,9 @@
 package configs
 
 import (
-	"github.com/pkg/errors"
 	"github.com/Gevroska/statping-ng/utils"
+	"github.com/pkg/errors"
 	"net/http"
-	"strconv"
 )
 
 func LoadConfigForm(r *http.Request) (*DbConfig, error) {
@@ -25,7 +24,6 @@ func LoadConfigForm(r *http.Request) (*DbConfig, error) {
 	domain := g("domain")
 	email := g("email")
 	language := g("language")
-	reports, _ := strconv.ParseBool(g("send_reports"))
 
 	if project == "" || username == "" || password == "" {
 		err := errors.New("Missing required elements on setup form")
@@ -42,27 +40,25 @@ func LoadConfigForm(r *http.Request) (*DbConfig, error) {
 	p.Set("NAME", project)
 	p.Set("DESCRIPTION", description)
 	p.Set("LANGUAGE", language)
-	p.Set("ALLOW_REPORTS", reports)
 	p.Set("ADMIN_USER", username)
 	p.Set("ADMIN_PASSWORD", password)
 	p.Set("ADMIN_EMAIL", email)
 
 	confg := &DbConfig{
-		DbConn:       dbConn,
-		DbHost:       dbHost,
-		DbUser:       dbUser,
-		DbPass:       dbPass,
-		DbData:       dbDatabase,
-		DbPort:       int(dbPort),
-		Project:      project,
-		Description:  description,
-		Domain:       domain,
-		Username:     username,
-		Password:     password,
-		Email:        email,
-		Location:     utils.Directory,
-		Language:     language,
-		AllowReports: reports,
+		DbConn:      dbConn,
+		DbHost:      dbHost,
+		DbUser:      dbUser,
+		DbPass:      dbPass,
+		DbData:      dbDatabase,
+		DbPort:      int(dbPort),
+		Project:     project,
+		Description: description,
+		Domain:      domain,
+		Username:    username,
+		Password:    password,
+		Email:       email,
+		Location:    utils.Directory,
+		Language:    language,
 	}
 
 	return confg, nil

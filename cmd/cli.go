@@ -73,7 +73,6 @@ After=network-online.target
 Type=simple
 Restart=always
 Environment="STATPING_DIR=` + dir + `"
-Environment="ALLOW_REPORTS=true"
 ExecStart=` + binPath + ` --port=` + utils.ToString(port) + `
 WorkingDirectory=` + dir + `
 

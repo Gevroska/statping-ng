@@ -50,7 +50,6 @@ func init() {
 
 // exit will return an error and return an exit code 1 due to this error
 func exit(err error) {
-	utils.SentryErr(err)
 	log.Fatalln(err)
 	os.Exit(1)
 }
@@ -148,8 +147,6 @@ func InitApp() error {
 	if _, err := core.Select(); err != nil {
 		return err
 	}
-	// init Sentry error monitoring (its useful)
-	utils.SentryInit(core.App.AllowReports.Bool)
 	// init prometheus metrics
 	metrics.InitMetrics()
 	// connect each notifier, added them into database if needed

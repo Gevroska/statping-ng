@@ -75,8 +75,6 @@ const czech = {
     db_username: "Uživatelské jméno databáze",
     db_password: "Heslo databáze",
     db_database: "Název databáze",
-    send_reports: "Posílat hlášení o chybách",
-    send_reports_desc: "Posílat hlášení o chybách Statpingu pro ladění",
     project_name: "Název stavové stránky",
     description: "Popis",
     domain: "Doména",
